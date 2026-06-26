@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Библиотека «Книжный мир»</title>
+  <style>
+      /* ===== RESET & БАЗА ===== */
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          color: #2c2c2c;
+          background: #faf8f5;
+          line-height: 1.6;
+      }
+
+      a {
+          text-decoration: none;
+          color: inherit;
+      }
+
+      .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+      }
+
+      /* ===== ШАПКА ===== */
+      header {
+          background: #2c3e50;
+          color: #fff;
+          padding: 18px 0;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      }
+
+      header .container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+      }
+
+      .logo {
+          font-size: 26px;
+          font-weight: 700;
+          letter-spacing: 1px;
+      }
+
+      .logo span {
+          color: #f1c40f;
+      }
+
+      nav a {
+          margin-left: 28px;
+          font-size: 16px;
+          transition: color 0.3s;
+          font-weight: 500;
+      }
+
+      nav a:hover {
+          color: #f1c40f;
+      }
+
+      /* ===== ГЕРОЙ ===== */
+      .hero {
+          background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+          color: #fff;
+          padding: 90px 0 80px;
+          text-align: center;
+      }
+
+      .hero h1 {
+          font-size: 52px;
+          font-weight: 800;
+          margin-bottom: 20px;
+      }
+
+      .hero h1 span {
+          color: #f1c40f;
+      }
+
+      .hero p {
+          font-size: 20px;
+          max-width: 600px;
+          margin: 0 auto 35px;
+          opacity: 0.9;
+      }
+
+      .btn {
+          display: inline-block;
+          background: #f1c40f;
+          color: #1a252f;
+          padding: 14px 42px;
+          border-radius: 40px;
+          font-weight: 700;
+          font-size: 18px;
+          transition: 0.3s;
+          border: none;
+          cursor: pointer;
+      }
+
+      .btn:hover {
+          background: #e0b50e;
+          transform: scale(1.04);
+          box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
+      }
+
+      /* ===== СЕКЦИИ ===== */
+      section {
+          padding: 70px 0;
+      }
+
+      .section-title {
+          font-size: 34px;
+          font-weight: 700;
+          text-align: center;
+          margin-bottom: 15px;
+      }
+
+      .section-subtitle {
+          text-align: center;
+          color: #6c7a89;
+          font-size: 18px;
+          margin-bottom: 45px;
+      }
+
+      /* ===== О БИБЛИОТЕКЕ ===== */
+      #about .about-grid {
+          display: flex;
+          gap: 40px;
+          align-items: center;
+          flex-wrap: wrap;
+      }
+
+      #about .about-grid .text {
+          flex: 1;
+          min-width: 280px;
+      }
+
+      #about .about-grid .text h3 {
+          font-size: 26px;
+          margin-bottom: 15px;
+      }
+
+      #about .about-grid .text p {
+          margin-bottom: 12px;
+          color: #3d4a5b;
+      }
+
+      #about .about-grid .stats {
+          flex: 1;
+          min-width: 280px;
+          display: flex;
+          justify-content: space-around;
+          flex-wrap: wrap;
+          gap: 20px;
+          background: #fff;
+          padding: 30px 20px;
+          border-radius: 16px;
+          box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      }
+
+      .stat-item {
+          text-align: center;
+      }
+
+      .stat-item .number {
+          font-size: 38px;
+          font-weight: 800;
+          color: #2c3e50;
+      }
+
+      .stat-item .label {
+          color: #7f8c8d;
+          font-size: 14px;
+      }
+
+      /* ===== УСЛУГИ ===== */
+      .services-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 30px;
+      }
+
+      .service-card {
+          background: #fff;
+          padding: 30px 20px;
+          border-radius: 16px;
+          text-align: center;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+          transition: 0.3s;
+          border-bottom: 4px solid transparent;
+      }
+
+      .service-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+          border-bottom-color: #f1c40f;
+      }
+
+      .service-card .icon {
+          font-size: 40px;
+          margin-bottom: 12px;
+      }
+
+      .service-card h4 {
+          font-size: 20px;
+          margin-bottom: 8px;
+      }
+
+      .service-card p {
+          color: #5d6d7e;
+          font-size: 15px;
+      }
+
+      /* ===== ПОПУЛЯРНЫЕ КНИГИ ===== */
+      .books-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 30px;
+      }
+
+      .book-card {
+          background: #fff;
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+          transition: 0.3s;
+          text-align: center;
+          padding-bottom: 20px;
+      }
+
+      .book-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+      }
+
+      .book-card .cover {
+          height: 220px;
+          background: linear-gradient(145deg, #d5dbe0, #b8c2cc);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 56px;
+          font-weight: 700;
+          color: #2c3e50;
+      }
+
+      .book-card h4 {
+          font-size: 18px;
+          margin: 14px 0 4px;
+      }
+
+      .book-card .author {
+          color: #7f8c8d;
+          font-size: 14px;
+      }
+
+      .book-card .year {
+          display: inline-block;
+          margin-top: 8px;
+          background: #ecf0f1;
+          padding: 2px 16px;
+          border-radius: 30px;
+          font-size: 13px;
+          color: #2c3e50;
+      }
+
+      /* ===== ОТЗЫВЫ ===== */
+      .reviews-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 30px;
+      }
+
+      .review-card {
+          background: #fff;
+          padding: 26px 22px;
+          border-radius: 16px;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+          border-left: 5px solid #f1c40f;
+      }
+
+      .review-card .name {
+          font-weight: 700;
+          font-size: 17px;
+          margin-top: 12px;
+      }
+
+      .review-card .stars {
+          color: #f1c40f;
+          letter-spacing: 2px;
+          font-size: 18px;
+      }
+
+      .review-card .text {
+          font-style: italic;
+          color: #3d4a5b;
+      }
+
+      /* ===== КОНТАКТЫ ===== */
+      .contact-grid {
+          display: flex;
+          gap: 40px;
+          flex-wrap: wrap;
+      }
+
+      .contact-grid .info {
+          flex: 1;
+          min-width: 240px;
+      }
+
+      .contact-grid .info p {
+          margin-bottom: 12px;
+          font-size: 17px;
+      }
+
+      .contact-grid .info strong {
+          color: #2c3e50;
+      }
+
+      .contact-grid form {
+          flex: 2;
+          min-width: 280px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+      }
+
+      .contact-grid form input,
+      .contact-grid form textarea {
+          padding: 14px 18px;
+          border: 1px solid #dce1e6;
+          border-radius: 10px;
+          font-size: 16px;
+          font-family: inherit;
+          background: #fff;
+          transition: 0.3s;
+      }
+
+      .contact-grid form input:focus,
+      .contact-grid form textarea:focus {
+          border-color: #f1c40f;
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.2);
+      }
+
+      .contact-grid form textarea {
+          resize: vertical;
+          min-height: 120px;
+      }
+
+      .contact-grid form .btn {
+          align-self: flex-start;
+      }
+
+      /* ===== ФУТЕР ===== */
+      footer {
+          background: #1a252f;
+          color: #bdc3c7;
+          text-align: center;
+          padding: 30px 0;
+          font-size: 15px;
+      }
+
+      footer span {
+          color: #f1c40f;
+      }
+
+      /* ===== АДАПТИВ ===== */
+      @media (max-width: 768px) {
+          header .container {
+              flex-direction: column;
+              gap: 14px;
+          }
+
+          nav a {
+              margin: 0 12px;
+              font-size: 14px;
+          }
+
+          .hero h1 {
+              font-size: 34px;
+          }
+
+          .hero p {
+              font-size: 17px;
+          }
+
+          .section-title {
+              font-size: 28px;
+          }
+      }
+
+      @media (max-width: 480px) {
+          nav a {
+              margin: 0 8px;
+              font-size: 13px;
+          }
+
+          .hero {
+              padding: 60px 0 50px;
+          }
+
+          .hero h1 {
+              font-size: 26px;
+          }
+      }
+  </style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header>
+  <div class="container">
+    <div class="logo">📚 <span>Книжный</span>Мир</div>
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#books">Книги</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== ГЕРОЙ ===== -->
+<section class="hero">
+  <div class="container">
+    <h1>Добро пожаловать в <span>Книжный Мир</span></h1>
+    <p>Более 50 000 книг, уютные залы для чтения и современный онлайн-каталог. Вдохновляем читать каждый день.</p>
+    <a href="#contacts" class="btn">Записаться в библиотеку</a>
+  </div>
+</section>
+
+<!-- ===== О БИБЛИОТЕКЕ ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="text">
+        <h3>📖 О нашей библиотеке</h3>
+        <p>
+          Библиотека «Книжный Мир» открыта для всех любителей чтения с 1965 года.
+          Мы собрали уникальные коллекции художественной, научной и образовательной литературы.
+        </p>
+        <p>
+          У нас есть редкие книги, современные бестселлеры, детский отдел и
+          уютный читальный зал с бесплатным Wi-Fi.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="number">50K+</div>
+          <div class="label">Книг в фонде</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">3K</div>
+          <div class="label">Читателей</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">60</div>
+          <div class="label">Лет истории</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== УСЛУГИ ===== -->
+<section id="services" style="background: #f2f0ed;">
+  <div class="container">
+    <h2 class="section-title">Наши услуги</h2>
+    <p class="section-subtitle">Всё для комфортного чтения и саморазвития</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">📚</div>
+        <h4>Абонемент</h4>
+        <p>Выдача книг на дом до 30 дней. Свыше 40 000 экземпляров.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🖥️</div>
+        <h4>Электронный каталог</h4>
+        <p>Поиск книг онлайн, бронирование и продление срока.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">👶</div>
+        <h4>Детский отдел</h4>
+        <p>Книги, игры и развивающие занятия для детей от 3 лет.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">☕</div>
+        <h4>Читальный зал</h4>
+        <p>Уютное пространство с Wi-Fi, розетками и кофейным автоматом.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПОПУЛЯРНЫЕ КНИГИ ===== -->
+<section id="books">
+  <div class="container">
+    <h2 class="section-title"> Популярные книги для детей</h2>
+    <p class="section-subtitle">Топ-4 самых востребованных изданий в этом месяце</p>
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="cover">📘</div>
+        <h4>1984</h4>
+        <div class="author">Джордж Оруэлл</div>
+        <span class="year">1949</span>
+      </div>
+      <div class="book-card">
+        <div class="cover">📕</div>
+        <h4>Голубое сало</h4>
+        <div class="author">Михаил Булгаков</div>
+        <span class="year">1967</span>
+      </div>
+      <div class="book-card">
+        <div class="cover">📙</div>
+        <h4>Преступление и наказание</h4>
+        <div class="author">Фёдор Достоевский</div>
+        <span class="year">1866</span>
+      </div>
+      <div class="book-card">
+        <div class="cover">📗</div>
+        <h4>Кровавый мередиан</h4>
+        <div class="author">Дж. Роулинг</div>
+        <span class="year">1997</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section id="reviews" style="background: #f2f0ed;">
+  <div class="container">
+    <h2 class="section-title"> Отзывы читателей</h2>
+    <p class="section-subtitle">Что говорят наши посетители</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="text">«Лучшая библиотека в городе! Огромный выбор книг, приятные сотрудники и тишина в читальном зале.»</p>
+        <div class="name">— Анна К., студентка</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="text">«Вожу сюда дочку на детские мероприятия. Очень нравится, что есть современные книги и комфортно.»</p>
+        <div class="name">— Елена М., мама</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p class="text">«Удобный электронный каталог, можно заказать книгу онлайн. Не хватает только парковки.»</p>
+        <div class="name">— Дмитрий С., программист</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section id="contacts">
+  <div class="container">
+    <h2 class="section-title">  Контакты</h2>
+    <p class="section-subtitle">Приходите к нам или напишите — мы всегда на связи</p>
+    <div class="contact-grid">
+      <div class="info">
+        <p><strong> Адрес:</strong> г. Томск, ул. Книжная, 15</p>
+        <p><strong> Телефон:</strong> +7 (3822) 55-66-77</p>
+        <p><strong> Email:</strong> info@knizhny-mir.ru</p>
+        <p><strong> Часы работы:</strong> Пн–Пт 9:00 – 20:00, Сб 10:00 – 18:00</p>
+        <p><strong> Соцсети:</strong> VK · Telegram · YouTube</p>
+      </div>
+      <form id="feedbackForm">
+        <input type="text" placeholder="Ваше имя" required />
+        <input type="email" placeholder="Ваш email" required />
+        <input type="text" placeholder="Тема сообщения" />
+        <textarea placeholder="Ваше сообщение..." required></textarea>
+        <button type="submit" class="btn">Отправить</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ФУТЕР ===== -->
+<footer>
+  <div class="container">
+    <p>© 2026 Библиотека <span>«Книжный Мир»</span>. Все права защищены.</p>
+    <p style="margin-top: 6px; font-size: 13px; opacity: 0.7;">Сделано для любителей книг</p>
+  </div>
+</footer>
+
+<!-- ===== JS (интерактив) ===== -->
+<script>
+  // Обработка формы (демонстрация)
+  document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('✅ Ваше сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+    this.reset();
+  });
+
+  // Плавный скролл по якорям
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1); // убираем #
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
